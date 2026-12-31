@@ -175,7 +175,7 @@ fun BudgetsScreen(
                                 text = if (hasNotifPermission) {
                                     "You'll be notified when spending reaches your alert threshold."
                                 } else {
-                                    "Allow notifications so ClearSpend can alert you if a limit is exceeded."
+                                    "Allow notifications so Velocent can alert you if a limit is exceeded."
                                 },
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant

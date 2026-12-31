@@ -1,5 +1,5 @@
 {
-  "name": "ClearSpend",
+  "name": "Velocent",
   "description": "Personal finance tracker with interactive charts, monthly budget targets, overspend alerts, CSV export, and AI receipt scanning.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]

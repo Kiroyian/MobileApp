@@ -25,8 +25,8 @@
     <string name="empty_transactions_hint">Tap the + button to log an expense or scan a receipt with AI.</string>
     <string name="empty_budgets_title">No monthly targets set</string>
     <string name="empty_budgets_hint">Set a monthly spending limit to stay on track and get overspend alerts.</string>
-    <string name="cd_app_logo">ClearSpend logo</string>
-    <string name="cd_auth_hero">ClearSpend financial illustration</string>
+    <string name="cd_app_logo">Velocent logo</string>
+    <string name="cd_auth_hero">Velocent financial illustration</string>
     <string name="cd_prev_month">Previous month</string>
     <string name="cd_next_month">Next month</string>
     <string name="cd_scan_receipt">Scan receipt image</string>
@@ -37,10 +37,10 @@
     <string name="cd_edit_item">Edit entry</string>
     <string name="cd_export_report">Export monthly report</string>
     <string name="cd_clear_search">Clear search</string>
-    <string name="cd_christmas_garland">Festive Christmas flowers floating above ClearSpend</string>
+    <string name="cd_christmas_garland">Festive Christmas flowers floating above Velocent</string>
     <string name="settings_support_title">Help &amp; support</string>
     <string name="settings_support_subtitle">Need help, contact us</string>
     <string name="support_sheet_title">Help &amp; Troubleshooting</string>
-    <string name="support_email">support@clearspend.app</string>
+    <string name="support_email">support@velocent.app</string>
     <string name="support_email_alt">kieroyin@gmail.com</string>
 </resources>

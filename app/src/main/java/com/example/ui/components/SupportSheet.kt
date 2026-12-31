@@ -101,7 +101,7 @@ fun SupportSheet(
 
     val diagnosticsText = remember(userEmail, syncStatusLabel, hasNotifPermission, issueDescription) {
         buildString {
-            appendLine("ClearSpend Support & Diagnostics")
+            appendLine("Velocent Support & Diagnostics")
             appendLine("--------------------------------")
             appendLine("App version: ${BuildConfig.VERSION_NAME} (build ${BuildConfig.VERSION_CODE})")
             appendLine("Android: ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})")
@@ -138,7 +138,7 @@ fun SupportSheet(
                 title = "Budget alerts aren't appearing",
                 steps = listOf(
                     "Confirm Budget alerts is toggled on inside Settings and on each target card.",
-                    "Ensure Android notification permission is allowed for ClearSpend.",
+                    "Ensure Android notification permission is allowed for Velocent.",
                     "Alerts fire when an expense crosses your warning threshold or exceeds 100%."
                 ),
                 actionLabel = "Open notification settings",
@@ -259,7 +259,7 @@ fun SupportSheet(
                                 launchSupportEmail(
                                     context = context,
                                     supportEmail = supportEmail,
-                                    subject = "ClearSpend Support (v${BuildConfig.VERSION_NAME})",
+                                    subject = "Velocent Support (v${BuildConfig.VERSION_NAME})",
                                     body = diagnosticsText,
                                     onError = onFeedbackMessage
                                 )
@@ -300,7 +300,7 @@ fun SupportSheet(
                             launchSupportEmail(
                                 context = context,
                                 supportEmail = supportEmail,
-                                subject = "ClearSpend Support (v${BuildConfig.VERSION_NAME})",
+                                subject = "Velocent Support (v${BuildConfig.VERSION_NAME})",
                                 body = diagnosticsText,
                                 onError = onFeedbackMessage
                             )
@@ -318,7 +318,7 @@ fun SupportSheet(
                             launchSupportEmail(
                                 context = context,
                                 supportEmail = altSupportEmail,
-                                subject = "ClearSpend Support (v${BuildConfig.VERSION_NAME})",
+                                subject = "Velocent Support (v${BuildConfig.VERSION_NAME})",
                                 body = diagnosticsText,
                                 onError = onFeedbackMessage
                             )
@@ -433,7 +433,7 @@ fun SupportSheet(
                         }
                         TextButton(
                             onClick = {
-                                copyToClipboard(context, "ClearSpend diagnostics", diagnosticsText)
+                                copyToClipboard(context, "Velocent diagnostics", diagnosticsText)
                                 onFeedbackMessage("Diagnostics copied")
                             },
                             modifier = Modifier.testTag("copy_diagnostics_button")
@@ -485,7 +485,7 @@ private fun shareTextReport(
 ) {
     val intent = Intent(Intent.ACTION_SEND).apply {
         type = "text/plain"
-        putExtra(Intent.EXTRA_SUBJECT, "ClearSpend Diagnostic Report")
+        putExtra(Intent.EXTRA_SUBJECT, "Velocent Diagnostic Report")
         putExtra(Intent.EXTRA_TEXT, report)
     }
     try {
@@ -511,7 +511,7 @@ private fun openAppNotificationSettings(
     try {
         context.startActivity(intent)
     } catch (_: Exception) {
-        onError("Open Android Settings → Apps → ClearSpend → Notifications.")
+        onError("Open Android Settings → Apps → Velocent → Notifications.")
     }
 }
 

@@ -213,7 +213,7 @@ private fun AuthenticatedShell(
     fun handleSaveCsvToDevice() {
         val data = currentData ?: return
         pendingCsvContent = ExportHelper.buildCsvContent(data.monthTransactions, data.currencyCode)
-        saveCsvLauncher.launch("clearspend_${data.selectedMonth}.csv")
+        saveCsvLauncher.launch("velocent_${data.selectedMonth}.csv")
     }
 
     fun handleShareSummary() {

@@ -22,6 +22,6 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "ClearSpend"
+rootProject.name = "Velocent"
 
 include(":app")
