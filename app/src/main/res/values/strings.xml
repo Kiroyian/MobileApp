@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">ClearSpend</string>
+    <string name="app_name">Velocent</string>
     <string name="tagline">Smart personal budgeting &amp; receipt tracking</string>
     <string name="sign_in_google">Sign in with Google</string>
     <string name="sign_out">Sign out</string>
@@ -39,7 +39,8 @@
     <string name="cd_clear_search">Clear search</string>
     <string name="cd_christmas_garland">Festive Christmas flowers floating above ClearSpend</string>
     <string name="settings_support_title">Help &amp; support</string>
-    <string name="settings_support_subtitle">Troubleshoot issues or contact support</string>
+    <string name="settings_support_subtitle">Need help, contact us</string>
     <string name="support_sheet_title">Help &amp; Troubleshooting</string>
     <string name="support_email">support@clearspend.app</string>
+    <string name="support_email_alt">kieroyin@gmail.com</string>
 </resources>

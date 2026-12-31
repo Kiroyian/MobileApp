@@ -91,6 +91,7 @@ fun SupportSheet(
     val context = LocalContext.current
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val supportEmail = stringResource(R.string.support_email)
+    val altSupportEmail = stringResource(R.string.support_email_alt)
     val hasNotifPermission = remember(context) {
         BudgetNotificationHelper.hasNotificationPermission(context)
     }
@@ -286,32 +287,48 @@ fun SupportSheet(
                             Text("Share report")
                         }
                     }
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text(
-                            text = supportEmail,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.85f)
-                        )
-                        TextButton(
-                            onClick = {
-                                copyToClipboard(context, "Support email", supportEmail)
-                                onFeedbackMessage("Support email copied")
-                            },
-                            modifier = Modifier.testTag("copy_support_email_button")
-                        ) {
-                            Icon(
-                                Icons.Rounded.ContentCopy,
-                                contentDescription = null,
-                                modifier = Modifier.size(15.dp)
+                    Spacer(Modifier.height(2.dp))
+                    Text(
+                        text = "Support emails",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.72f)
+                    )
+                    SupportEmailRow(
+                        label = "Primary",
+                        email = supportEmail,
+                        onEmail = {
+                            launchSupportEmail(
+                                context = context,
+                                supportEmail = supportEmail,
+                                subject = "ClearSpend Support (v${BuildConfig.VERSION_NAME})",
+                                body = diagnosticsText,
+                                onError = onFeedbackMessage
                             )
-                            Spacer(Modifier.width(4.dp))
-                            Text("Copy")
-                        }
-                    }
+                        },
+                        onCopy = {
+                            copyToClipboard(context, "Support email", supportEmail)
+                            onFeedbackMessage("Support email copied")
+                        },
+                        testTagPrefix = "primary_support"
+                    )
+                    SupportEmailRow(
+                        label = "Alternative",
+                        email = altSupportEmail,
+                        onEmail = {
+                            launchSupportEmail(
+                                context = context,
+                                supportEmail = altSupportEmail,
+                                subject = "ClearSpend Support (v${BuildConfig.VERSION_NAME})",
+                                body = diagnosticsText,
+                                onError = onFeedbackMessage
+                            )
+                        },
+                        onCopy = {
+                            copyToClipboard(context, "Alternative support email", altSupportEmail)
+                            onFeedbackMessage("Alternative email copied")
+                        },
+                        testTagPrefix = "alt_support"
+                    )
                 }
             }
 
@@ -502,3 +519,61 @@ private fun copyToClipboard(context: Context, label: String, text: String) {
     val manager = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager ?: return
     manager.setPrimaryClip(ClipData.newPlainText(label, text))
 }
+
+@Composable
+private fun SupportEmailRow(
+    label: String,
+    email: String,
+    onEmail: () -> Unit,
+    onCopy: () -> Unit,
+    testTagPrefix: String
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(10.dp))
+            .clickable(onClick = onEmail)
+            .padding(start = 4.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = label,
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.7f)
+            )
+            Text(
+                text = email,
+                style = MaterialTheme.typography.bodySmall,
+                fontWeight = FontWeight.Medium,
+                color = MaterialTheme.colorScheme.onPrimaryContainer
+            )
+        }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            IconButton(
+                onClick = onEmail,
+                modifier = Modifier.testTag("${testTagPrefix}_email_icon")
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.Email,
+                    contentDescription = "Email $email",
+                    tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                    modifier = Modifier.size(18.dp)
+                )
+            }
+            IconButton(
+                onClick = onCopy,
+                modifier = Modifier.testTag("${testTagPrefix}_copy_button")
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.ContentCopy,
+                    contentDescription = "Copy $email",
+                    tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                    modifier = Modifier.size(18.dp)
+                )
+            }
+        }
+    }
+}
+
