@@ -1,0 +1,198 @@
+{
+  "entities": {
+    "FinanceTransaction": {
+      "title": "FinanceTransaction",
+      "description": "A single personal expense or income entry owned by a user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "title": {
+          "type": "string",
+          "description": "Merchant name or short transaction description (1-120 chars)."
+        },
+        "amount": {
+          "type": "number",
+          "description": "Positive monetary amount."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["EXPENSE", "INCOME"],
+          "description": "Transaction direction."
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Groceries",
+            "Dining",
+            "Transport",
+            "Housing",
+            "Utilities",
+            "Shopping",
+            "Health",
+            "Entertainment",
+            "Travel",
+            "Subscriptions",
+            "Salary",
+            "Freelance",
+            "Other"
+          ],
+          "description": "Spending or income category."
+        },
+        "monthKey": {
+          "type": "string",
+          "description": "Year-month bucket formatted as YYYY-MM."
+        },
+        "dayOfMonth": {
+          "type": "integer",
+          "description": "Day of month from 1 to 31."
+        },
+        "dateMillis": {
+          "type": "integer",
+          "description": "Epoch timestamp in milliseconds for sorting and display."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional user notes or scanned receipt item summary."
+        },
+        "source": {
+          "type": "string",
+          "enum": ["MANUAL", "RECEIPT_SCAN"],
+          "description": "How the transaction was logged."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp; clients submit FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp; clients submit FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "amount",
+        "type",
+        "category",
+        "monthKey",
+        "dayOfMonth",
+        "dateMillis",
+        "source",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MonthlyBudget": {
+      "title": "MonthlyBudget",
+      "description": "Monthly spending target for overall spend or a specific category.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "monthKey": {
+          "type": "string",
+          "description": "Year-month formatted as YYYY-MM."
+        },
+        "category": {
+          "type": "string",
+          "description": "OVERALL or a valid transaction category."
+        },
+        "limitAmount": {
+          "type": "number",
+          "description": "Monthly spending cap in user currency."
+        },
+        "alertPercent": {
+          "type": "integer",
+          "description": "Warning threshold percentage (50 to 100)."
+        },
+        "alertsEnabled": {
+          "type": "boolean",
+          "description": "Whether overspend alerts are enabled for this target."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp; clients submit FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp; clients submit FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "monthKey",
+        "category",
+        "limitAmount",
+        "alertPercent",
+        "alertsEnabled",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserSettings": {
+      "title": "UserSettings",
+      "description": "Private user display and alert preferences.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name."
+        },
+        "currencyCode": {
+          "type": "string",
+          "enum": ["USD", "EUR", "GBP", "CAD", "AUD", "JPY", "KES", "INR"],
+          "description": "ISO 4217 currency code for formatting amounts."
+        },
+        "overallAlertsEnabled": {
+          "type": "boolean",
+          "description": "Global toggle for monthly target notifications."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp; clients submit FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp; clients submit FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "currencyCode",
+        "overallAlertsEnabled",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/FinanceTransaction" },
+      "description": "User-owned income and expense ledger entries."
+    },
+    "/users/{userId}/budgets/{budgetId}": {
+      "schema": { "$ref": "#/entities/MonthlyBudget" },
+      "description": "User-owned monthly budget targets (overall and per-category)."
+    },
+    "/users/{userId}/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/UserSettings" },
+      "description": "User-owned currency and notification preferences."
+    }
+  }
+}
