@@ -16,8 +16,8 @@ android {
     applicationId = "com.aistudio.clearspend.vnqrxk"
     minSdk = 24
     targetSdk = 37
-    versionCode = 11
-    versionName = "11.0"
+    versionCode = 13
+    versionName = "13.0"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
