@@ -245,12 +245,10 @@ fun OverviewHolidayHeader(
                 horizontalArrangement = Arrangement.Center
             ) {
                 Image(
-                    painter = painterResource(id = R.drawable.ic_clearspend_logo),
+                    painter = painterResource(id = R.drawable.ic_velocent_logo),
                     contentDescription = stringResource(R.string.cd_app_logo),
-                    modifier = Modifier
-                        .size(28.dp)
-                        .clip(RoundedCornerShape(8.dp)),
-                    contentScale = ContentScale.Crop
+                    modifier = Modifier.size(30.dp),
+                    contentScale = ContentScale.Fit
                 )
                 Spacer(Modifier.width(9.dp))
                 Text(

@@ -126,12 +126,10 @@ fun AuthScreen(onAuthSuccess: () -> Unit) {
                     modifier = Modifier.padding(top = 2.dp)
                 ) {
                     Image(
-                        painter = painterResource(id = R.drawable.ic_clearspend_logo),
+                        painter = painterResource(id = R.drawable.ic_velocent_logo),
                         contentDescription = stringResource(R.string.cd_app_logo),
-                        modifier = Modifier
-                            .size(38.dp)
-                            .clip(RoundedCornerShape(11.dp)),
-                        contentScale = ContentScale.Crop
+                        modifier = Modifier.size(40.dp),
+                        contentScale = ContentScale.Fit
                     )
                     Spacer(Modifier.width(11.dp))
                     Text(

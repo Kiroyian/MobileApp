@@ -50,7 +50,7 @@ object BudgetNotificationHelper {
         ensureChannel(context)
         try {
             val notification = NotificationCompat.Builder(context, CHANNEL_ID)
-                .setSmallIcon(R.drawable.ic_clearspend_logo)
+                .setSmallIcon(R.drawable.ic_velocent_logo)
                 .setContentTitle(title)
                 .setContentText(body)
                 .setStyle(NotificationCompat.BigTextStyle().bigText(body))

@@ -249,12 +249,10 @@ private fun AuthenticatedShell(
                         title = {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Image(
-                                    painter = painterResource(id = R.drawable.ic_clearspend_logo),
+                                    painter = painterResource(id = R.drawable.ic_velocent_logo),
                                     contentDescription = stringResource(R.string.cd_app_logo),
-                                    modifier = Modifier
-                                        .size(30.dp)
-                                        .clip(RoundedCornerShape(9.dp)),
-                                    contentScale = ContentScale.Crop
+                                    modifier = Modifier.size(30.dp),
+                                    contentScale = ContentScale.Fit
                                 )
                                 Spacer(Modifier.width(10.dp))
                                 Text(
